@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dịch vụ Retouch Ảnh Chuyên Nghiệp</title>
+  <style>
+    :root {
+      --primary: #111827;
+      --accent: #f97316;
+      --bg: #0b1120;
+      --light: #f9fafb;
+      --muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937, #020617 55%);
+      color: var(--light);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--light);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f97316, #fb923c);
+      color: #111827;
+      font-weight: 600;
+      box-shadow: 0 12px 40px rgba(248, 113, 113, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 60px rgba(248, 113, 113, 0.55);
+    }
+
+    .btn-outline {
+      border-color: rgba(148, 163, 184, 0.5);
+      color: var(--light);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: rgba(148, 163, 184, 0.1);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 4vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      max-width: 30rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-meta span strong {
+      color: var(--light);
+      font-size: 1.05rem;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, rgba(248, 113, 113, 0.16), #020617);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 24px 80px rgba(15, 23, 42, 0.8);
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .before-after {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .ba-item {
+      border-radius: 1rem;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    .ba-label {
+      position: absolute;
+      top: 0.5rem;
+      left: 0.5rem;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .hero-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .dot-pulse {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .dot-pulse span {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.3);
+    }
+
+    /* Section generic */
+    section {
+      padding: 3rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 32rem;
+      margin: 0 auto;
+      font-size: 0.95rem;
+    }
+
+    /* Services */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 1.25rem;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 1.4rem;
+      font-size: 0.95rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-right: 0.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Portfolio */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .portfolio-item {
+      border-radius: 1.1rem;
+      overflow: hidden;
+      position: relative;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      aspect-ratio: 4 / 5;
+    }
+
+    .portfolio-badge {
+      position: absolute;
+      bottom: 0.6rem;
+      left: 0.6rem;
+      right: 0.6rem;
+      padding: 0.4rem 0.6rem;
+      border-radius: 0.9rem;
+      background: rgba(15, 23, 42, 0.9);
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pricing-card {
+      background: radial-gradient(circle at top, rgba(248, 113, 113, 0.18), #020617);
+      border-radius: 1.4rem;
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      padding: 1.6rem;
+    }
+
+    .pricing-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .price {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin: 0.6rem 0;
+    }
+
+    .price span {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      margin: 0.75rem 0 1.1rem;
+      padding-left: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .pricing-card ul li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .testimonials-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .testimonial-item {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 1.1rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 1rem 1.1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .testimonial-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .stars {
+      font-size: 0.8rem;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    form {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+      display: block;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border-radius: 0.8rem;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 0.6rem 0.8rem;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--light);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.3);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .contact-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .contact-meta strong {
+      color: var(--light);
+    }
+
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 1.5rem 0 2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .testimonials,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 3rem;
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .grid-3,
+      .portfolio-grid,
+      .pricing-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-title {
+        font-size: 2.1rem;
+      }
+
+      section {
+        padding: 2.5rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="logo">
+          <div class="logo-mark">JH</div>
+          <span>Retouch Studio</span>
+        </div>
+        <div class="nav-links">
+          <a href="#services">Dịch vụ</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#pricing">Bảng giá</a>
+          <a href="#contact">Liên hệ</a>
+          <a href="#contact" class="btn btn-primary">Nhận báo giá</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">Retouch chuyên nghiệp cho nhiếp ảnh gia & studio</div>
+          <h1 class="hero-title">
+            Biến <span>file RAW</span><br />
+            thành ảnh thương mại đẳng cấp.
+          </h1>
+          <p class="hero-subtitle">
+            8 năm kinh nghiệm retouch beauty, fashion, e-commerce. Giữ mood gốc, nâng chất lượng ảnh, tối ưu cho in ấn &
+            mạng xã hội.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Gửi ảnh nhận demo miễn phí</a>
+            <a href="#portfolio" class="btn btn-outline">Xem trước &amp; sau</a>
+          </div>
+          <div class="hero-meta">
+            <span><strong>48h</strong> thời gian xử lý trung bình</span>
+            <span><strong>+200</strong> khách hàng hài lòng</span>
+            <span><strong>100%</strong> bảo mật file</span>
+          </div>
+        </div>
+        <div>
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <span>Before / After preview</span>
+              <span class="dot-pulse"><span></span> Online</span>
+            </div>
+            <div class="before-after">
+              <div class="ba-item">
+                <div class="ba-label">Before</div>
+                <!-- Thay ảnh này bằng ảnh thật của bạn -->
+                <img src="https://images.pexels.com/photos/3760853/pexels-photo-3760853.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Before" />
+              </div>
+              <div class="ba-item">
+                <div class="ba-label">After</div>
+                <!-- Thay ảnh này bằng ảnh retouch của bạn -->
+                <img src="https://images.pexels.com/photos/3760854/pexels-photo-3760854.jpeg?auto=compress&cs=tinysrgb&w=600" alt="After" />
+              </div>
+            </div>
+            <div class="hero-card-footer">
+              <span>Gửi 1–3 ảnh test để được retouch mẫu miễn phí.</span>
+              <span>JPEG / RAW đều được.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Services</div>
+        <h2 class="section-title">Dịch vụ retouch của tôi</h2>
+        <p class="section-subtitle">
+          Phù hợp cho nhiếp ảnh gia freelance, studio, brand thời trang, thương mại điện tử.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Beauty &amp; Portrait</h3>
+          <p>
+            Làm mịn da tự nhiên, giữ texture, chỉnh màu da, tóc, môi, mắt… phù hợp look &amp; feel ban đầu.
+          </p>
+          <div>
+            <span class="pill">Skin retouch</span>
+            <span class="pill">Dodge &amp; Burn</span>
+            <span class="pill">Frequency Separation</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Fashion &amp; Lookbook</h3>
+          <p>
+            Cân bằng ánh sáng, màu sắc đồng bộ bộ ảnh, xử lý nhăn vải, form dáng, hậu kỳ theo moodboard.
+          </p>
+          <div>
+            <span class="pill">Color grading</span>
+            <span class="pill">Fix outfit</span>
+            <span class="pill">Lookbook set</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Product &amp; E-commerce</h3>
+          <p>
+            Xử lý nền, bụi, vết xước, làm nổi bật sản phẩm, tối ưu cho sàn TMĐT &amp; social.
+          </p>
+          <div>
+            <span class="pill">Packshot</span>
+            <span class="pill">White background</span>
+            <span class="pill">Color consistency</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Portfolio</div>
+        <h2 class="section-title">Một vài case tiêu biểu</h2>
+        <p class="section-subtitle">
+          Thay bằng ảnh thật của bạn: mỗi ô có thể là một bộ ảnh / dự án khác nhau.
+        </p>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="portfolio-item">
+          <!-- Thay ảnh này -->
+          <img src="https://images.pexels.com/photos/3760853/pexels-photo-3760853.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Beauty" />
+          <div class="portfolio-badge">
+            <span>Beauty Campaign</span>
+            <span>20+ ảnh</span>
+          </div>
+        </div>
+        <div class="portfolio-item">
+          <img src="https://images.pexels.com/photos/3760854/pexels-photo-3760854.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Fashion" />
+          <div class="portfolio-badge">
+            <span>Lookbook Local Brand</span>
+            <span>40+ ảnh</span>
+          </div>
+        </div>
+        <div class="portfolio-item">
+          <img src="https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg?auto=compress&cs=tinysrgb&w=600" alt="E-commerce" />
+          <div class="portfolio-badge">
+            <span>E-commerce Product</span>
+            <span>100+ ảnh</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Pricing</div>
+        <h2 class="section-title">Bảng giá tham khảo</h2>
+        <p class="section-subtitle">
+          Giá có thể thay đổi tùy mức độ xử lý &amp; số lượng ảnh. Inbox để nhận báo giá chính xác.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="card">
+          <h3>Gói cơ bản</h3>
+          <div class="price">xx.000đ<span> / ảnh</span></div>
+          <ul>
+            <li>Retouch nhẹ, chỉnh màu cơ bản</li>
+            <li>Phù hợp chụp chân dung, life style</li>
+            <li>Giao file JPEG độ phân giải cao</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline">Đặt gói này</a>
+        </div>
+
+        <div class="pricing-card">
+          <h3>Gói tiêu chuẩn</h3>
+          <div class="price">xx.000đ<span> / ảnh</span></div>
+          <ul>
+            <li>Retouch chi tiết, skin đẹp nhưng tự nhiên</li>
+            <li>Color grading theo moodboard</li>
+            <li>Ưu tiên xử lý &amp; chỉnh sửa 1 lần miễn phí</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Phổ biến nhất</a>
+        </div>
+
+        <div class="card">
+          <h3>Gói dự án</h3>
+          <div class="price">Liên hệ<span> / bộ ảnh</span></div>
+          <ul>
+            <li>Từ 50 ảnh trở lên</li>
+            <li>Ưu đãi cho studio / photographer lâu dài</li>
+            <li>Quy trình, deadline, file trao đổi rõ ràng</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline">Nhận báo giá</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section>
+    <div class="container">
+      <div class="testimonials">
+        <div>
+          <div class="section-eyebrow">Feedback</div>
+          <h2 class="section-title">Khách hàng nói gì?</h2>
+          <p class="section-subtitle" style="margin: 0;">
+            Một vài nhận xét từ nhiếp ảnh gia &amp; studio đã hợp tác retouch lâu dài.
+          </p>
+        </div>
+        <div class="testimonials-list">
+          <div class="testimonial-item">
+            “Mình gửi hàng trăm file mỗi tháng, deadline lúc nào cũng gấp nhưng bạn luôn giao rất đúng hẹn và giữ đúng màu
+            mình cần.”
+            <div class="testimonial-footer">
+              <span><strong>Nam Phạm</strong> – Photographer</span>
+              <span class="stars">★★★★★</span>
+            </div>
+          </div>
+          <div class="testimonial-item">
+            “Điều mình thích nhất là file retouch rất sạch, zoom 100% vẫn đẹp, hoàn toàn dùng được cho in ấn.”
+            <div class="testimonial-footer">
+              <span><strong>Hoa Studio</strong> – Owner</span>
+              <span class="stars">★★★★★</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Contact</div>
+        <h2 class="section-title">Gửi ảnh &amp; nhận báo giá</h2>
+        <p class="section-subtitle">
+          Điền form dưới đây hoặc liên hệ trực tiếp qua Zalo / Email để mình tư vấn nhanh nhất.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <form>
+          <div>
+            <label for="name">Tên của bạn</label>
+            <input id="name" type="text" placeholder="VD: Nguyễn Văn A" required />
+          </div>
+          <div>
+            <label for="email">Email / Zalo</label>
+            <input id="email" type="text" placeholder="VD: email của bạn hoặc số Zalo" required />
+          </div>
+          <div>
+            <label for="type">Loại ảnh</label>
+            <input id="type" type="text" placeholder="Beauty, Fashion, Sản phẩm, Lookbook..." />
+          </div>
+          <div>
+            <label for="message">Mô tả nhu cầu</label>
+            <textarea id="message" placeholder="Số lượng ảnh, deadline, style mong muốn..."></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Gửi yêu cầu</button>
+        </form>
+
+        <div class="contact-meta">
+          <p><strong>Thông tin liên hệ trực tiếp:</strong></p>
+          <p>Email: youremail@domain.com</p>
+          <p>Zalo: 0xxx xxx xxx</p>
+          <p>Facebook / Instagram: @yourhandle</p>
+          <p><strong>Thời gian làm việc:</strong> 9:00 – 22:00 (T2–CN)</p>
+          <p>Thường trả lời trong vòng 1–2 giờ làm việc.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span>© 2025 Retouch Studio – All rights reserved.</span>
+        <span>Made by Jun Hollan</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
